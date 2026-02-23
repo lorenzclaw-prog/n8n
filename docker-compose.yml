@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "${N8N_PORT}:5678"
+
+    volumes:
+      - ./data:${N8N_DATA_FOLDER}
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5

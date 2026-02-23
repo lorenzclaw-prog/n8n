@@ -1,0 +1,15 @@
+# Environment + secrets
+.env
+.env.*
+*.env
+
+# Logs and runtime files
+*.log
+
+# Editor settings
+.vscode/
+.idea/
+
+# Python virtualenvs
+venv/
+env/
